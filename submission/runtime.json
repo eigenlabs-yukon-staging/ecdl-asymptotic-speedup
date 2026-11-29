@@ -1,0 +1,20 @@
+{
+  "version": "ecdl-runtime-exponent-v1",
+  "problem": "Classical ECDL on a b-bit prime-order elliptic curve over a b-bit prime field.",
+  "algorithm": "The subexponential-ECDL paper's index-calculus algorithm with randomly hashed factor bases and a Boolean-tensor-contraction solver (bochum-crypto/subexponential-ecdl, v0.2).",
+  "claim_form": "T(b) = 2^O( b^p * (log2 b)^q * (log2 log2 b)^r ): the established claim is the growth SHAPE of the running-time exponent (p, q, r). The coefficient c is a normalization / final tie-break, not a claimed tight leading constant. Ranking is by the asymptotic growth order of (p, q, r, c) as b->infinity, exact rationals, no fixed b.",
+  "exponent": {
+    "form": "E(b) = c * b^p * (log2 b)^q * (log2 log2 b)^r,  T(b) = 2^E(b)",
+    "coefficient": {"numerator": "1", "denominator": "1"},
+    "coefficient_role": "normalization / final tie-break; not a claimed tight leading constant",
+    "b_exponent": {"numerator": "1", "denominator": "1"},
+    "log_exponent": {"numerator": "-1", "denominator": "4"},
+    "loglog_exponent": {"numerator": "0", "denominator": "1"}
+  },
+  "assumptions": [
+    "Conditional on the claimed subexponential classical algorithm for Boolean tensor contraction (the 'exponential-time hypothesis is false' manuscript, OpenAI, Oct 2026), used as a black box.",
+    "Classical computation only."
+  ],
+  "success": "Las Vegas: never returns a wrong scalar; the declared running time is the expected time. Randomization makes the recovered relation non-degenerate with probability 1 - 1/r.",
+  "note": "This is the baseline record (the paper itself), not an improvement. E0(b) = b/(log2 b)^(1/4)."
+}
